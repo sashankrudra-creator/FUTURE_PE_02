@@ -1,0 +1,698 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+  :root {
+    --rda-black: #0a0a0a;
+    --rda-white: #f5f0e8;
+    --rda-orange: #FF4D1C;
+    --rda-gold: #E8C547;
+    --rda-muted: #888;
+    --rda-surface: #111;
+    --rda-border: rgba(255,255,255,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #rda-root {
+    background: var(--rda-black);
+    color: var(--rda-white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  .rda-hero {
+    text-align: center;
+    padding: 48px 24px 32px;
+    border-bottom: 1px solid var(--rda-border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rda-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 300px;
+    background: radial-gradient(ellipse, rgba(255,77,28,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .rda-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--rda-orange);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .rda-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 64px);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--rda-white);
+    margin-bottom: 8px;
+  }
+
+  .rda-brand span { color: var(--rda-orange); }
+
+  .rda-subtitle {
+    font-size: 13px;
+    color: var(--rda-muted);
+    font-weight: 300;
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .rda-tabs {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 16px;
+  }
+
+  .rda-tab {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--rda-border);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--rda-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .rda-tab:hover { color: var(--rda-white); border-color: rgba(255,255,255,0.2); }
+  .rda-tab.active {
+    background: var(--rda-orange);
+    border-color: var(--rda-orange);
+    color: #fff;
+  }
+
+  .rda-section { display: none; padding: 32px 24px 0; max-width: 760px; margin: 0 auto; }
+  .rda-section.active { display: block; }
+
+  .rda-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: var(--rda-white);
+    margin-bottom: 6px;
+  }
+
+  .rda-section-desc {
+    font-size: 13px;
+    color: var(--rda-muted);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .hooks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 10px;
+  }
+
+  .hook-card {
+    background: var(--rda-surface);
+    border: 1px solid var(--rda-border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+
+  .hook-card:hover { border-color: rgba(255,77,28,0.4); }
+
+  .hook-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--rda-orange);
+    min-width: 28px;
+    line-height: 1;
+  }
+
+  .hook-content { flex: 1; }
+
+  .hook-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rda-white);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .hook-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rda-orange);
+    font-weight: 500;
+  }
+
+  .copy-btn {
+    font-size: 10px;
+    padding: 4px 8px;
+    border: 1px solid var(--rda-border);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--rda-muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .copy-btn:hover { color: var(--rda-white); border-color: rgba(255,255,255,0.3); }
+  .copy-btn.copied { color: var(--rda-gold); border-color: var(--rda-gold); }
+
+  .scripts-stack { display: flex; flex-direction: column; gap: 20px; }
+
+  .script-card {
+    background: var(--rda-surface);
+    border: 1px solid var(--rda-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .script-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rda-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .script-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    color: var(--rda-white);
+  }
+
+  .script-emotion {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .emotion-confidence { background: rgba(232,197,71,0.15); color: var(--rda-gold); }
+  .emotion-friendship { background: rgba(100,180,255,0.12); color: #64b4ff; }
+  .emotion-stagefear { background: rgba(255,77,28,0.15); color: var(--rda-orange); }
+  .emotion-fitness { background: rgba(80,220,120,0.12); color: #50dc78; }
+  .emotion-expression { background: rgba(200,100,255,0.12); color: #c864ff; }
+
+  .script-body { padding: 20px; }
+
+  .script-part {
+    margin-bottom: 14px;
+  }
+
+  .script-part-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rda-orange);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .script-part-text {
+    font-size: 13.5px;
+    color: rgba(245,240,232,0.85);
+    line-height: 1.65;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .script-part-text em {
+    font-style: normal;
+    color: var(--rda-muted);
+    font-size: 12px;
+  }
+
+  .script-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--rda-border);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .captions-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .caption-card {
+    background: var(--rda-surface);
+    border: 1px solid var(--rda-border);
+    border-radius: 4px;
+    padding: 16px 20px;
+  }
+
+  .caption-platform {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .platform-ig { color: #e1306c; }
+  .platform-yt { color: #ff0000; }
+  .platform-fb { color: #1877f2; }
+
+  .caption-text {
+    font-size: 13.5px;
+    color: rgba(245,240,232,0.88);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+  }
+
+  .cta-card {
+    background: var(--rda-surface);
+    border: 1px solid var(--rda-border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cta-icon {
+    font-size: 20px;
+    min-width: 24px;
+  }
+
+  .cta-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rda-white);
+    line-height: 1.4;
+  }
+
+  .rules-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .rule-item {
+    background: var(--rda-surface);
+    border-left: 3px solid var(--rda-orange);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .rule-text {
+    font-size: 13.5px;
+    color: rgba(245,240,232,0.85);
+    line-height: 1.55;
+  }
+
+  .rule-text strong {
+    color: var(--rda-white);
+    font-weight: 500;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rda-border);
+    margin: 20px 0;
+  }
+
+  .sub-section-title {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rda-orange);
+    font-weight: 500;
+    margin-bottom: 12px;
+    margin-top: 24px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .badge {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--rda-border);
+    border-radius: 2px;
+    color: var(--rda-muted);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--rda-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 2px;
+    pointer-events: none;
+    transition: transform 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.04em;
+    z-index: 999;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+
+<div id="rda-root">
+  <h2 class="sr-only">Rhythm Dance Academy — UGC Ad Content Pack including hooks, scripts, captions, CTAs, and style rules.</h2>
+
+  <div class="rda-hero">
+    <p class="rda-eyebrow">UGC Ad Content Pack · Vijayawada</p>
+    <h1 class="rda-brand">Rhythm <span>Dance</span> Academy</h1>
+    <p class="rda-subtitle">High-converting content for Reels · Shorts · Facebook · Instagram</p>
+    <div class="rda-tabs">
+      <button class="rda-tab active" onclick="showSection('hooks')">Viral Hooks</button>
+      <button class="rda-tab" onclick="showSection('scripts')">UGC Scripts</button>
+      <button class="rda-tab" onclick="showSection('captions')">Captions</button>
+      <button class="rda-tab" onclick="showSection('ctas')">CTA Lines</button>
+      <button class="rda-tab" onclick="showSection('rules')">Style Rules</button>
+    </div>
+  </div>
+
+  <!-- HOOKS -->
+  <section id="sec-hooks" class="rda-section active">
+    <h2 class="rda-section-title">20 Viral Hooks</h2>
+    <p class="rda-section-desc">Designed for Instagram Reels, YouTube Shorts & Facebook Reels. Max 10 words. Click any card to copy.</p>
+    <div class="badge-row">
+      <span class="badge">POV</span><span class="badge">Emotional</span><span class="badge">Confidence</span>
+      <span class="badge">Transformation</span><span class="badge">Social Status</span><span class="badge">Relatable</span>
+    </div>
+    <div class="hooks-grid" id="hooks-grid"></div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <section id="sec-scripts" class="rda-section">
+    <h2 class="rda-section-title">5 UGC Video Ad Scripts</h2>
+    <p class="rda-section-desc">Written like a real student on camera. Unscripted, emotional, authentic. 80–120 words each.</p>
+    <div class="scripts-stack" id="scripts-stack"></div>
+  </section>
+
+  <!-- CAPTIONS -->
+  <section id="sec-captions" class="rda-section">
+    <h2 class="rda-section-title">Platform Captions</h2>
+    <p class="rda-section-desc">11 captions — Instagram (5), YouTube Shorts (3), Facebook (3). Tuned to each platform's vibe.</p>
+    <div class="captions-stack" id="captions-stack"></div>
+  </section>
+
+  <!-- CTAs -->
+  <section id="sec-ctas" class="rda-section">
+    <h2 class="rda-section-title">15 CTA Lines</h2>
+    <p class="rda-section-desc">Short, punchy, emotion-first. No robotic sales language. Built to convert.</p>
+    <div class="cta-grid" id="cta-grid"></div>
+  </section>
+
+  <!-- RULES -->
+  <section id="sec-rules" class="rda-section">
+    <h2 class="rda-section-title">Content Style Rules</h2>
+    <p class="rda-section-desc">The creative guidelines that make every piece of Rhythm content hit differently.</p>
+    <div class="rules-list" id="rules-list"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const hooks = [
+  { text: "POV: you finally stopped caring what people think.", tag: "POV" },
+  { text: "No experience needed. Just show up.", tag: "Confidence" },
+  { text: "She walked in shy. She left performing.", tag: "Transformation" },
+  { text: "This is what it looks like to feel free.", tag: "Emotional" },
+  { text: "POV: your first day at Rhythm Dance Academy.", tag: "POV" },
+  { text: "You don't need talent. You need this place.", tag: "Confidence" },
+  { text: "My friend dragged me here. Now I can't leave.", tag: "Relatable/Funny" },
+  { text: "The stage stopped scaring me after week two.", tag: "Transformation" },
+  { text: "I found my people here. Genuinely.", tag: "Emotional" },
+  { text: "Wait till you see what three months does.", tag: "Transformation" },
+  { text: "POV: everyone at school asking how you got that energy.", tag: "Social Status" },
+  { text: "I used to watch Reels. Now I'm in them.", tag: "Social Status" },
+  { text: "Nobody told me dance could fix everything.", tag: "Emotional" },
+  { text: "Free trial. No awkward sales pitch. Just dance.", tag: "Relatable" },
+  { text: "POV: you stop hiding and start moving.", tag: "POV" },
+  { text: "The before-and-after isn't about the body.", tag: "Transformation" },
+  { text: "My kid walks different now. That's it.", tag: "Emotional" },
+  { text: "Bharatanatyam to Hip Hop. One place. Real teachers.", tag: "Confidence" },
+  { text: "Vijayawada didn't know it needed this academy.", tag: "Social Status" },
+  { text: "Tried it once. Enrolled the same day.", tag: "Relatable/Funny" },
+];
+
+const scripts = [
+  {
+    label: "Script 01 — Confidence",
+    emotion: "confidence",
+    emotionClass: "emotion-confidence",
+    parts: [
+      { label: "Hook", text: "Okay so... I used to literally freeze anytime someone looked at me. <em>[pause, slight laugh]</em>" },
+      { label: "Problem", text: "Like I'd walk into a room and just want to disappear. Stage? No. Group photos? No. Just... nothing." },
+      { label: "Discovery", text: "My cousin made me try a free class at Rhythm Dance Academy. I almost didn't go." },
+      { label: "Transformation", text: "Three months later, I performed in front of 300 people. And I didn't shake once. <em>[looks down, emotional]</em> It's wild. It wasn't about dance. It was about finally feeling like I belonged in a room." },
+      { label: "CTA", text: "They have a free trial class right now. Just go. That's all I'm saying." },
+    ]
+  },
+  {
+    label: "Script 02 — Friendship",
+    emotion: "friendship",
+    emotionClass: "emotion-friendship",
+    parts: [
+      { label: "Hook", text: "I moved to Vijayawada six months ago and literally knew nobody. <em>[genuine look]</em>" },
+      { label: "Problem", text: "Like, I had my family. That's it. Starting over as an adult is so much harder than people admit." },
+      { label: "Discovery", text: "I found Rhythm Dance Academy on Instagram and thought, okay, worst case I learn a few moves." },
+      { label: "Transformation", text: "Now I have a whole group chat. We celebrate each other's performances. We eat together after class. These people came out of nowhere and now I don't know what I'd do without them. <em>[smiles, shakes head]</em>" },
+      { label: "CTA", text: "Come for the dance. Stay for the people. Free trial link in bio." },
+    ]
+  },
+  {
+    label: "Script 03 — Stage Fear",
+    emotion: "stagefear",
+    emotionClass: "emotion-stagefear",
+    parts: [
+      { label: "Hook", text: "My hands used to shake just thinking about performing. Even in front of five people. <em>[uncomfortable laugh]</em>" },
+      { label: "Problem", text: "Every school event, every function — I'd say no. Always no. I thought that's just who I was." },
+      { label: "Discovery", text: "Someone told me about Rhythm Dance Academy. The teachers there don't rush you. They actually see you." },
+      { label: "Transformation", text: "Slowly, that fear started getting smaller. <em>[pause]</em> The last annual show, I danced alone on stage and I felt nothing but alive. I cried backstage, not from fear — just because I actually did it." },
+      { label: "CTA", text: "First class is free. You don't have to perform. Just show up." },
+    ]
+  },
+  {
+    label: "Script 04 — Fitness",
+    emotion: "fitness",
+    emotionClass: "emotion-fitness",
+    parts: [
+      { label: "Hook", text: "I've tried every gym routine. Lasted maybe two weeks each time. <em>[eye-roll]</em>" },
+      { label: "Problem", text: "Treadmills are boring. Weights feel pointless. I needed to actually want to show up." },
+      { label: "Discovery", text: "A friend mentioned Rhythm Dance Academy — Hip Hop, Contemporary, Freestyle. I figured, at least it's not a gym." },
+      { label: "Transformation", text: "That was four months ago. I've not missed a single week. I'm stronger, I sleep better, and honestly I feel good about my body in a way I never did at a gym. <em>[slight pause]</em> Because I'm not punishing myself. I'm just... dancing." },
+      { label: "CTA", text: "Free trial class available now. Beginners completely welcome." },
+    ]
+  },
+  {
+    label: "Script 05 — Self-Expression",
+    emotion: "expression",
+    emotionClass: "emotion-expression",
+    parts: [
+      { label: "Hook", text: "I had all these feelings I didn't know what to do with. <em>[direct, honest]</em>" },
+      { label: "Problem", text: "I didn't feel like talking helped. Journaling felt fake. I just... needed something that didn't use words." },
+      { label: "Discovery", text: "I tried Rhythm Dance Academy on a random Tuesday. Contemporary class. I had no idea what I was doing." },
+      { label: "Transformation", text: "But halfway through, something shifted. I stopped thinking and just moved. And for the first time in months I felt like myself again. <em>[quiet pause]</em> Dance gave me a language I didn't know I needed." },
+      { label: "CTA", text: "They're offering free first classes right now. Come as you are. Seriously." },
+    ]
+  },
+];
+
+const captions = [
+  { platform: "Instagram", platformClass: "platform-ig", text: "She walked in with her arms crossed.\nShe left with her hands in the air.\n\nThat's what Rhythm Dance Academy does to people.\n\nHip Hop · Contemporary · Freestyle · Bharatanatyam\nAll levels. All ages. Zero judgment.\n\n🔥 Free trial class open now — drop \"TRIAL\" in the comments and we'll DM you the details.\n\n📍 Vijayawada | Link in bio\n\n#RhythmDanceAcademy #DanceVijayawada #HipHopDance #ContemporaryDance #DanceKids #BoldMoves" },
+  { platform: "Instagram", platformClass: "platform-ig", text: "Not a dance class.\nA place where you figure yourself out.\n\nKids who don't talk become kids who command stages.\nTeens who scroll Reels start creating them.\nAdults who forgot how to feel things — remember.\n\n💥 First class is free. Spots are limited.\nComment \"YES\" and we'll send you details.\n\n#Vijayawada #DanceAcademy #FreeTrial #KidsDance #TeenDance #ConfidenceBuilding" },
+  { platform: "Instagram", platformClass: "platform-ig", text: "POV: you're three months into Rhythm and your parents can't believe how different you carry yourself.\n\nThat's not a coincidence. That's the work.\n\n✨ Bharatanatyam to Freestyle — we train the whole person, not just the dancer.\n\nFree trial class available now. Link in bio.\n\n#RhythmDanceAcademy #DanceLife #StagePresence #SelfExpression #AndhraPradesh" },
+  { platform: "Instagram", platformClass: "platform-ig", text: "Genuine question — when was the last time you did something just for yourself? 🫀\n\nNo pressure. No exams. No performance goals.\nJust you, music, and people who get it.\n\nRhythm Dance Academy free trial — DM us \"FREE\" and we'll sort you out.\n\n📍 Vijayawada · All styles · All ages\n\n#DanceForEveryone #YoungAdults #FitnessAlternative #SelfCare #DanceCommunity" },
+  { platform: "Instagram", platformClass: "platform-ig", text: "The kid who was too shy to raise their hand in class?\n\nJust performed in front of 400 people.\n\nThis is what happens at Rhythm. 🙌\n\nFree trial class — comment your age group below (Kids / Teens / Adults) and we'll send details straight to your DMs.\n\n#RhythmDanceAcademy #KidsDance #VijayawadaDance #ConfidenceBuilding #DanceAcademy" },
+  { platform: "YouTube Shorts", platformClass: "platform-yt", text: "She had zero dance experience. Now she performs at every show.\n\nRhythm Dance Academy, Vijayawada. Free first class — link in description. 🔥" },
+  { platform: "YouTube Shorts", platformClass: "platform-yt", text: "Hip Hop. Contemporary. Freestyle. Bharatanatyam.\n\nOne academy. All the energy. First class is FREE.\n\nTry it once. See what happens. 👇" },
+  { platform: "YouTube Shorts", platformClass: "platform-yt", text: "Shy kid → stage performer in 90 days.\n\nNot a transformation reel. Just what Rhythm Dance Academy actually does.\n\nFree trial open now — link below. 🎬" },
+  { platform: "Facebook", platformClass: "platform-fb", text: "Parents in Vijayawada — if your child is looking for more than just a hobby, this is worth reading.\n\nAt Rhythm Dance Academy, kids between 6–12 aren't just learning steps. They're building confidence, making friends, and learning how to carry themselves with presence.\n\nWe've seen shy children become performers. Anxious kids become leaders on stage.\n\nFirst trial class is completely free. No commitment required.\n\nDrop your child's age in the comments and we'll share the batch timings with you. 💛\n\n📍 Vijayawada, Andhra Pradesh | #RhythmDanceAcademy" },
+  { platform: "Facebook", platformClass: "platform-fb", text: "Looking for an activity that builds more than just skill?\n\nRhythm Dance Academy in Vijayawada teaches Hip Hop, Contemporary, Freestyle, and Bharatanatyam — and every style is taught with one goal: to help your child feel good in their own skin.\n\nWe're offering free trial classes this month for Kids, Teens, and Young Adults.\n\nShare this with a parent who's been looking for the right fit. 🙏\n\n#KidsActivities #DanceForKids #Vijayawada #ParentingAndhra" },
+  { platform: "Facebook", platformClass: "platform-fb", text: "We started Rhythm Dance Academy with one belief: every person deserves a space where they feel like they belong.\n\nOver the years, we've watched students arrive nervous and leave performing. Arrive alone and leave with lifelong friendships.\n\nIf that sounds like something your family needs, come try a free class.\n\nComment below or send us a message — we'll take care of the rest. ❤️\n\n📍 Vijayawada | Batches for all ages" },
+];
+
+const ctas = [
+  { icon: "🎯", text: "First class free. Zero pressure. Just dance." },
+  { icon: "🔥", text: "Spots for this month's trial are filling up fast." },
+  { icon: "💬", text: "DM \"TRIAL\" — we'll sort the rest." },
+  { icon: "🚀", text: "Beginners show up every week. You'll fit right in." },
+  { icon: "📍", text: "Come see what Vijayawada is showing up for." },
+  { icon: "🎬", text: "Try one class. Make up your mind after that." },
+  { icon: "💛", text: "Your first session is on us. No catch." },
+  { icon: "⚡", text: "Limited spots left this batch. Don't sit on this." },
+  { icon: "🤝", text: "Walk in as a stranger. Leave as part of the crew." },
+  { icon: "🎭", text: "All levels. All ages. No experience needed." },
+  { icon: "📲", text: "Link in bio. Free trial. Just go." },
+  { icon: "🙌", text: "This community will change how you see yourself." },
+  { icon: "⏳", text: "New batch starts soon — grab your free trial slot now." },
+  { icon: "💪", text: "Come feel what it's like to take up space." },
+  { icon: "🌟", text: "You don't need to be ready. Just show up." },
+];
+
+const rules = [
+  { text: "<strong>Cut every filler sentence.</strong> If a line doesn't create emotion, curiosity, urgency, or relatability — it doesn't belong in the content." },
+  { text: "<strong>Active voice always.</strong> Not 'confidence is built by students' — 'students build confidence.' Every sentence has a subject doing something." },
+  { text: "<strong>Write for 1.5-second attention spans.</strong> The first sentence must earn the second. The second must earn the third. No exceptions." },
+  { text: "<strong>Avoid transformation clichés.</strong> No 'unlock your potential,' no 'follow your dreams,' no 'passion for dance.' Say exactly what changed and how it felt instead." },
+  { text: "<strong>Feelings over features.</strong> Don't say 'we offer 4 dance styles.' Say 'she didn't know which one she'd fall in love with — then she found Contemporary.'" },
+  { text: "<strong>Gen-Z authenticity.</strong> Use casual phrasing naturally — don't force slang. 'Like, I had no idea' reads real. 'It's giving main character energy' reads try-hard." },
+  { text: "<strong>The CTA is earned, not bolted on.</strong> Every script and caption should build emotional momentum so the CTA feels like a natural next step, not a demand." },
+  { text: "<strong>Specificity over generality.</strong> 'She performed in front of 300 people' hits harder than 'she overcame her stage fear.'" },
+  { text: "<strong>Platform-matched tone.</strong> Instagram: cinematic and emotional. YouTube Shorts: punchy and energetic. Facebook: warm, community-focused, parent-readable." },
+  { text: "<strong>Silence and pauses are part of the script.</strong> Use [pause] and [em dash] to create breath and weight in UGC videos. Authenticity is in the hesitation." },
+  { text: "<strong>Every script targets one emotional truth.</strong> Don't mix confidence and fitness in the same script. One emotion. One story. Maximum impact." },
+  { text: "<strong>No robotic sales language.</strong> 'Enroll today for a transformative experience' is dead on arrival. 'Come try one class' is alive." },
+];
+
+function buildHooks() {
+  const grid = document.getElementById('hooks-grid');
+  hooks.forEach((h, i) => {
+    const card = document.createElement('div');
+    card.className = 'hook-card';
+    card.innerHTML = `
+      <div class="hook-num">0${i+1>9?'':'0'}${i+1}</div>
+      <div class="hook-content">
+        <p class="hook-text">${h.text}</p>
+        <p class="hook-tag">${h.tag}</p>
+      </div>
+      <button class="copy-btn" onclick="copyText(this, '${h.text.replace(/'/g,"\\'")}')">Copy</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buildScripts() {
+  const stack = document.getElementById('scripts-stack');
+  scripts.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'script-card';
+    const partsHTML = s.parts.map(p => `
+      <div class="script-part">
+        <p class="script-part-label">${p.label}</p>
+        <p class="script-part-text">${p.text}</p>
+      </div>
+    `).join('');
+    const fullText = s.parts.map(p => p.label + ': ' + p.text.replace(/<[^>]+>/g, '')).join('\n\n');
+    card.innerHTML = `
+      <div class="script-header">
+        <span class="script-label">${s.label}</span>
+        <span class="script-emotion ${s.emotionClass}">${s.emotion.toUpperCase()}</span>
+      </div>
+      <div class="script-body">${partsHTML}</div>
+      <div class="script-footer">
+        <button class="copy-btn" onclick="copyText(this, \`${fullText.replace(/`/g,'\\`')}\`)">Copy Full Script</button>
+      </div>
+    `;
+    stack.appendChild(card);
+  });
+}
+
+function buildCaptions() {
+  const stack = document.getElementById('captions-stack');
+  let lastPlatform = '';
+  captions.forEach(c => {
+    if (c.platform !== lastPlatform) {
+      const label = document.createElement('p');
+      label.className = 'sub-section-title';
+      label.textContent = c.platform === 'Instagram' ? '5 Instagram Captions' : c.platform === 'YouTube Shorts' ? '3 YouTube Shorts Captions' : '3 Facebook Captions';
+      stack.appendChild(label);
+      lastPlatform = c.platform;
+    }
+    const card = document.createElement('div');
+    card.className = 'caption-card';
+    card.innerHTML = `
+      <p class="caption-platform ${c.platformClass}">${c.platform}</p>
+      <p class="caption-text" style="white-space:pre-line">${c.text}</p>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="copy-btn" onclick="copyText(this, \`${c.text.replace(/`/g,'\\`')}\`)">Copy</button>
+      </div>
+    `;
+    stack.appendChild(card);
+  });
+}
+
+function buildCTAs() {
+  const grid = document.getElementById('cta-grid');
+  ctas.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'cta-card';
+    card.innerHTML = `
+      <span class="cta-icon">${c.icon}</span>
+      <p class="cta-text">${c.text}</p>
+      <button class="copy-btn" style="margin-left:auto;flex-shrink:0" onclick="copyText(this, '${c.text.replace(/'/g,"\\'")}')">Copy</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buildRules() {
+  const list = document.getElementById('rules-list');
+  rules.forEach(r => {
+    const item = document.createElement('div');
+    item.className = 'rule-item';
+    item.innerHTML = `<p class="rule-text">${r.text}</p>`;
+    list.appendChild(item);
+  });
+}
+
+function showSection(id) {
+  document.querySelectorAll('.rda-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.rda-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => {
+      btn.textContent = btn.textContent.includes('Full') ? 'Copy Full Script' : 'Copy';
+      btn.classList.remove('copied');
+      toast.classList.remove('show');
+    }, 1800);
+  });
+}
+
+buildHooks();
+buildScripts();
+buildCaptions();
+buildCTAs();
+buildRules();
+</script>
