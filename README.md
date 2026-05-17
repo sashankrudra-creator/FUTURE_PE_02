@@ -1,3 +1,4 @@
+
 # Rhythm Dance Academy — AI Generated UGC Marketing Campaign
 
 ## Project Overview
@@ -106,3 +107,7 @@ Rhythm-Dance-Academy-UGC/
 ├── outputs/
 ├── assets/
 └── README.md
+=======
+# FUTURE_PE_02
+AI-generated UGC ad content pack for a modern dance academy using prompt engineering and AI marketing workflows.
+
